@@ -105,38 +105,38 @@ bool Camera::open(std::string &error)
     }
     initialized_ = true;
 
-    result = CAMU_SetSize(SELECT_OUT1, SIZE_CTR_TOP_LCD, CONTEXT_A);
+    result = CAMU_SetSize(SELECT_OUT2, SIZE_CTR_TOP_LCD, CONTEXT_A);
     if (R_SUCCEEDED(result)) {
-        result = CAMU_SetOutputFormat(SELECT_OUT1, OUTPUT_RGB_565, CONTEXT_A);
+        result = CAMU_SetOutputFormat(SELECT_OUT2, OUTPUT_RGB_565, CONTEXT_A);
     }
     if (R_SUCCEEDED(result)) {
-        result = CAMU_SetFrameRate(SELECT_OUT1, FRAME_RATE_30);
+        result = CAMU_SetFrameRate(SELECT_OUT2, FRAME_RATE_30);
     }
     if (R_SUCCEEDED(result)) {
-        result = CAMU_SetNoiseFilter(SELECT_OUT1, true);
+        result = CAMU_SetNoiseFilter(SELECT_OUT2, true);
     }
     if (R_SUCCEEDED(result)) {
-        result = CAMU_SetAutoExposure(SELECT_OUT1, true);
+        result = CAMU_SetAutoExposure(SELECT_OUT2, true);
     }
     if (R_SUCCEEDED(result)) {
-        result = CAMU_SetAutoWhiteBalance(SELECT_OUT1, true);
+        result = CAMU_SetAutoWhiteBalance(SELECT_OUT2, true);
     }
     if (R_SUCCEEDED(result)) {
-        result = CAMU_Activate(SELECT_OUT1);
+        result = CAMU_Activate(SELECT_OUT2);
     }
     if (R_SUCCEEDED(result)) {
-        result = CAMU_SetTrimming(PORT_CAM1, false);
+        result = CAMU_SetTrimming(PORT_CAM2, false);
     }
     if (R_SUCCEEDED(result)) {
         result = CAMU_GetMaxBytes(&transferUnit_, FrameWidth, FrameHeight);
     }
     if (R_SUCCEEDED(result)) {
-        result = CAMU_SetTransferBytes(PORT_CAM1, transferUnit_, FrameWidth,
+        result = CAMU_SetTransferBytes(PORT_CAM2, transferUnit_, FrameWidth,
                                        FrameHeight);
     }
     if (R_SUCCEEDED(result)) {
         result = CAMU_GetBufferErrorInterruptEvent(&bufferErrorEvent_,
-                                                   PORT_CAM1);
+                                                   PORT_CAM2);
     }
     if (R_FAILED(result)) {
         error = failureText("Setting up the camera", result);
@@ -156,10 +156,10 @@ bool Camera::open(std::string &error)
 
     result = svcCreateEvent(&stopEvent_, RESET_ONESHOT);
     if (R_SUCCEEDED(result)) {
-        result = CAMU_ClearBuffer(PORT_CAM1);
+        result = CAMU_ClearBuffer(PORT_CAM2);
     }
     if (R_SUCCEEDED(result)) {
-        result = CAMU_StartCapture(PORT_CAM1);
+        result = CAMU_StartCapture(PORT_CAM2);
     }
     if (R_FAILED(result)) {
         error = failureText("Starting the camera", result);
@@ -186,9 +186,9 @@ void Camera::restartCapture(Handle &receive)
         svcCloseHandle(receive);
         receive = 0;
     }
-    CAMU_StopCapture(PORT_CAM1);
-    CAMU_ClearBuffer(PORT_CAM1);
-    CAMU_StartCapture(PORT_CAM1);
+    CAMU_StopCapture(PORT_CAM2);
+    CAMU_ClearBuffer(PORT_CAM2);
+    CAMU_StartCapture(PORT_CAM2);
 }
 
 void Camera::run()
@@ -198,7 +198,7 @@ void Camera::run()
 
     while (true) {
         if (receive == 0 &&
-            R_FAILED(CAMU_SetReceiving(&receive, buffers_[back_], PORT_CAM1,
+            R_FAILED(CAMU_SetReceiving(&receive, buffers_[back_], PORT_CAM2,
                                        FrameBytes,
                                        static_cast<s16>(transferUnit_)))) {
             failed_ = true;
@@ -272,7 +272,7 @@ void Camera::close()
         thread_ = nullptr;
     }
     if (initialized_) {
-        CAMU_StopCapture(PORT_CAM1);
+        CAMU_StopCapture(PORT_CAM2);
         CAMU_Activate(SELECT_NONE);
     }
     if (bufferErrorEvent_ != 0) {
