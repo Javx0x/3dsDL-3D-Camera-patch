@@ -47,6 +47,7 @@
 - Titles: one list of installed software, each with a page to launch it, back up its saves, export its ticket or delete it, plus seeds, unused tickets and stuck installs.
 - Save data and extra data backup, restore and browsing, compatible with Checkpoint's backups.
 - Updates itself from GitHub releases, checking each download against its SHA-256 checksum.
+- This version its patched to only use the 3D Camera instead of the 2D Camera, for those who have a damaged 2D Camera, it works perfectly when scanning QR codes
 
 See the [guide](docs/USAGE.md) for how each part works, the controls and the settings.
 
