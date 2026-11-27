@@ -55,12 +55,7 @@ See the [guide](docs/USAGE.md) for how each part works, the controls and the set
 
 You need a 3DS with custom firmware ([3ds.hacks.guide](https://3ds.hacks.guide/)) and Wi-Fi.
 
-<p align="center">
-  <img src="site/qr/install-cia.svg" width="180" alt="QR code for the latest 3dsDL.cia"><br>
-  <sub>In FBI, choose Remote Install → Scan QR Code and scan this.</sub>
-</p>
-
-- **CIA:** scan the code above in FBI, or install `3dsDL.cia` from the [latest release](https://github.com/ankushKun/3dsDL/releases/latest).
+- **CIA:**install `3dsDL.cia` from the [latest release]
 - **3DSX:** copy `3dsDL.3dsx` to `sdmc:/3ds/3dsDL/` and open it from the Homebrew Launcher.
 
 ### Updating
